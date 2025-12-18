@@ -1,4 +1,4 @@
-from events.event import Event
+from events.event import Event, EventType
 
 
 class EventStore[T]:
@@ -8,6 +8,10 @@ class EventStore[T]:
     def append(self, event: Event[T]) -> None:
         self._events.append(event)
 
-    @property
-    def events(self) -> list[Event[T]]:
-        return self._events
+    def get_events(self, type: EventType | None = None) -> list[Event[T]]:
+        return list(
+            filter(
+                lambda event: event.type is type if type is not None else True,
+                self._events,
+            )
+        )

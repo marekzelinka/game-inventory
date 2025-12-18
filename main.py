@@ -3,23 +3,54 @@ Game inventroy store system.
 """
 
 from events.inventory import Inventory
+from events.item import Item
+from events.projections import get_item_origins, get_most_collected_items
 from events.store import EventStore
 
 
 def main():
-    store = EventStore[str]()
+    # Create reusable item collection
+    castle_sword = Item(name="sword", rarity="rare", origin="castle")
+    dungeon_sword = Item(name="sword", rarity="rare", origin="dungeon")
+    potion = Item(name="potion", rarity="common", origin="village")
+    bow = Item(name="bow", rarity="uncommon", origin="forest")
+    torch = Item(name="torch", rarity="common", origin="dungeon")
+    scroll = Item(name="scroll", rarity="epic", origin="tower")
+
+    store = EventStore[Item]()
     inventory = Inventory(store)
 
-    inventory.add_item("sword")
-    inventory.add_item("potion")
-    inventory.add_item("bow")
-    inventory.add_item("shield")
-    inventory.add_item("torch")
-    inventory.remove_item("potion")
+    # Add items to inventory
+    inventory.add_item(castle_sword)
+    inventory.add_item(dungeon_sword)
+    inventory.add_item(potion)
+    inventory.add_item(potion)
+    inventory.add_item(bow)
+    inventory.add_item(torch)
+    inventory.add_item(scroll)
 
-    print(
-        inventory.get_items()
-    )  # [('sword', 1), ('bow', 1), ('shield', 1), ('torch', 1)]
+    # Remove some items from the inventory
+    inventory.remove_item(potion)
+    inventory.remove_item(scroll)
+
+    print("\n=== Current Inventory ===")
+    for name, count in inventory.get_items():
+        print(f"{name}: {count}")
+
+    print(f"\nSwords in inventory: {inventory.get_count('sword')}")
+
+    # Show projections
+    events = store.get_events()
+
+    print("\n=== Most Collected Items ===")
+    for name, count in get_most_collected_items(events):
+        print(f"{name}: {count} collected")
+
+    print("\n=== Item Origins ===")
+    origins = get_item_origins(events)
+    for name, origin_set in origins.items():
+        origin_list = ", ".join(sorted(origin_set))
+        print(f"{name}: {origin_list}")
 
 
 if __name__ == "__main__":
