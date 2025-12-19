@@ -2,8 +2,8 @@ from collections import Counter
 from functools import cache
 
 from events.event import Event, EventType
+from events.event_store import EventStore
 from events.item import Item
-from events.store import EventStore
 
 
 class Inventory:
@@ -16,7 +16,7 @@ class Inventory:
     def get_items(self) -> list[tuple[str, int]]:
         """Gets the name and count of each item in the inventry."""
         counts = Counter[str]()
-        for event in self.store.get_events():
+        for event in self.store.events:
             name = event.data.name
             match event.type:
                 case EventType.ITEM_ADDED:
@@ -29,11 +29,11 @@ class Inventory:
         self.get_items.cache_clear()
 
     def get_count(self, item: str) -> int:
-        """Gets the count of the item in question, or 0 if it is not found."""
+        """Gets the count of the item in the inventory, or 0 if not found."""
         return dict(self.get_items()).get(item, 0)
 
     def add_item(self, item: Item) -> None:
-        """Add an item to the inventory."""
+        """Add an "add item" event to event store."""
         self.store.append(Event(EventType.ITEM_ADDED, item))
         # recalculate items count
         self._invalidate_items_cache()

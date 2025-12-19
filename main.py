@@ -2,10 +2,10 @@
 Game inventroy store system.
 """
 
+from events.event_store import EventStore
 from events.inventory import Inventory
 from events.item import Item
 from events.projections import get_item_origins, get_most_collected_items
-from events.store import EventStore
 
 
 def main():
@@ -40,7 +40,7 @@ def main():
     print(f"\nSwords in inventory: {inventory.get_count('sword')}")
 
     # Show projections
-    events = store.get_events()
+    events = store.events
 
     print("\n=== Most Collected Items ===")
     for name, count in get_most_collected_items(events):
