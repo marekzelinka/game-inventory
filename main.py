@@ -6,6 +6,7 @@ from events.event_store import EventStore
 from events.inventory import Inventory
 from events.item import Item
 from events.projections import (
+    get_inventory_quality,
     get_item_origins,
     get_most_collected_items,
     get_recent_activity,
@@ -50,7 +51,7 @@ def main():
 
     print("\n== Most Collected Items ==")
     for name, count in get_most_collected_items(events):
-        print(f"{name}: {count} collected")
+        print(f"{name}: {count}x")
 
     print("\n== Item Origins ==")
     origins = get_item_origins(events)
@@ -61,6 +62,10 @@ def main():
     print("\n== Recent Activity ==")
     for entry in get_recent_activity(events):
         print(entry)
+
+    print("\n== Inventory Quality ==")
+    for rarity, count in get_inventory_quality(events):
+        print(f"{rarity}: {count}x")
 
 
 if __name__ == "__main__":
