@@ -5,7 +5,11 @@ Game inventroy store system.
 from events.event_store import EventStore
 from events.inventory import Inventory
 from events.item import Item
-from events.projections import get_item_origins, get_most_collected_items
+from events.projections import (
+    get_item_origins,
+    get_most_collected_items,
+    get_recent_activity,
+)
 
 
 def main():
@@ -53,6 +57,10 @@ def main():
     for name, origin_set in origins.items():
         origin_list = ", ".join(sorted(origin_set))
         print(f"{name}: {origin_list}")
+
+    print("\n== Recent Activity ==")
+    for entry in get_recent_activity(events):
+        print(entry)
 
 
 if __name__ == "__main__":

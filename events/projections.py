@@ -7,7 +7,7 @@ from events.item import Item
 def get_most_collected_items(
     events: list[Event[Item]], top_n: int = 5
 ) -> list[tuple[str, int]]:
-    """Returns most frequently added items of current inventory."""
+    """Returns the top `n` most frequently added items of current inventory."""
     counts = Counter[str]()
     for event in events:
         if event.type is EventType.ITEM_ADDED:
@@ -34,3 +34,15 @@ def get_current_inventory_total_weight(events: list[Event[Item]]) -> float:
             case EventType.ITEM_REMOVED:
                 total_weight -= event.data.weight
     return total_weight
+
+
+def get_recent_activity(events: list[Event[Item]], last_n: int = 5) -> list[str]:
+    """Returns a last `n` actions of current inventory."""
+    entries: list[str] = []
+    for event in sorted(events, key=lambda event: event.timestamp, reverse=True)[
+        :last_n
+    ]:
+        action = "Added" if event.type is EventType.ITEM_ADDED else "Removed"
+        time = event.timestamp.strftime("%H:%M")
+        entries.append(f"{action} {repr(event.data.name)} at {time}")
+    return entries
