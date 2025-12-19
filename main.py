@@ -37,7 +37,8 @@ def main():
     for name, count in inventory.get_items():
         print(f"{name}: {count}")
 
-    print(f"\nSwords in inventory: {inventory.get_count('sword')}")
+    print("\n==Swords in inventory==")
+    print(f"Count: {inventory.get_count('sword')}")
 
     # Show projections
     events = store.events
