@@ -33,7 +33,7 @@ def main():
     inventory.remove_item(potion)
     inventory.remove_item(scroll)
 
-    print("\n=== Current Inventory ===")
+    print("\n= Current Inventory =")
     for name, count in inventory.get_items():
         print(f"{name}: {count}")
 
@@ -41,8 +41,9 @@ def main():
 
     # Show projections
     events = store.events
+    print("\n= Projections =")
 
-    print("\n=== Most Collected Items ===")
+    print("\n== Most Collected Items ==")
     for name, count in get_most_collected_items(events):
         print(f"{name}: {count} collected")
 
