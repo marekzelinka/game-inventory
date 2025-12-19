@@ -38,6 +38,9 @@ def main():
     inventory.remove_item(potion)
     inventory.remove_item(scroll)
 
+    # undo last action
+    inventory.undo_last_action()
+
     print("\n= Current Inventory =")
     for name, count in inventory.get_items():
         print(f"{name}: {count}")

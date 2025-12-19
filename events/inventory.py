@@ -50,3 +50,8 @@ class Inventory:
         self.store.append(Event(EventType.ITEM_REMOVED, item))
         # recalculate items count
         self._invalidate_items_cache()
+
+    def undo_last_action(self) -> None:
+        self.store.pop_event()
+        # recalculate items count
+        self._invalidate_items_cache()
