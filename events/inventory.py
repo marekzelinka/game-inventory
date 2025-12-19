@@ -10,9 +10,9 @@ from events.projections import get_current_inventory_total_weight
 class Inventory:
     """Models a game inventory that holds items."""
 
-    def __init__(self, store: EventStore[Item], capacity_limit: float = 10.0) -> None:
+    def __init__(self, store: EventStore[Item], weight_limit: float = 10.0) -> None:
         self.store: EventStore[Item] = store
-        self.capacity_limit = capacity_limit
+        self.weight_limit = weight_limit
 
     @cache
     def get_items(self) -> list[tuple[str, int]]:
@@ -37,7 +37,7 @@ class Inventory:
     def add_item(self, item: Item) -> None:
         """Add an "add item" event to event store."""
         total_weight = get_current_inventory_total_weight(self.store.events)
-        if total_weight + item.weight > self.capacity_limit:
+        if total_weight + item.weight > self.weight_limit:
             raise ValueError("Inventory is full")
         self.store.append(Event(EventType.ITEM_ADDED, item))
         # recalculate items count

@@ -23,7 +23,7 @@ def main():
     scroll = Item(name="scroll", rarity="epic", origin="tower", weight=1)
 
     store = EventStore[Item]()
-    inventory = Inventory(store, capacity_limit=15)
+    inventory = Inventory(store, weight_limit=15)
 
     # Add items to inventory
     inventory.add_item(castle_sword)
