@@ -6,7 +6,7 @@ from events.event_store import EventStore
 from events.inventory import Inventory
 from events.item import Item
 from events.projections import (
-    get_inventory_quality,
+    get_inventory_rarity_counts,
     get_item_origins,
     get_most_collected_items,
     get_recent_activity,
@@ -64,7 +64,7 @@ def main():
         print(entry)
 
     print("\n== Inventory Quality ==")
-    for rarity, count in get_inventory_quality(events):
+    for rarity, count in get_inventory_rarity_counts(events):
         print(f"{rarity}: {count}x")
 
 

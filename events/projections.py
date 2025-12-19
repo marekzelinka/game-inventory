@@ -48,8 +48,8 @@ def get_recent_activity(events: list[Event[Item]], last_n: int = 5) -> list[str]
     return entries
 
 
-def get_inventory_quality(events: list[Event[Item]]) -> list[tuple[str, int]]:
-    """Returns the rarity distribution of current inventory soreted by item count."""
+def get_inventory_rarity_counts(events: list[Event[Item]]) -> list[tuple[str, int]]:
+    """Returns the item rarity counts of current inventory."""
     counts = Counter[str]()
     for event in events:
         if event.type is EventType.ITEM_ADDED:
