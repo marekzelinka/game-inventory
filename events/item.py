@@ -6,3 +6,4 @@ class Item:
     name: str
     rarity: str
     origin: str
+    weight: float = 1.0

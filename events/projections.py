@@ -22,3 +22,15 @@ def get_item_origins(events: list[Event[Item]]) -> dict[str, set[str]]:
         if event.type is EventType.ITEM_ADDED:
             origins[event.data.name].add(event.data.origin)
     return origins
+
+
+def get_current_inventory_total_weight(events: list[Event[Item]]) -> float:
+    """Sums up the total weight of current inventory."""
+    total_weight = 0.0
+    for event in events:
+        match event.type:
+            case EventType.ITEM_ADDED:
+                total_weight += event.data.weight
+            case EventType.ITEM_REMOVED:
+                total_weight -= event.data.weight
+    return total_weight

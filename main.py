@@ -10,15 +10,15 @@ from events.projections import get_item_origins, get_most_collected_items
 
 def main():
     # Create reusable item collection
-    castle_sword = Item(name="sword", rarity="rare", origin="castle")
-    dungeon_sword = Item(name="sword", rarity="rare", origin="dungeon")
-    potion = Item(name="potion", rarity="common", origin="village")
-    bow = Item(name="bow", rarity="uncommon", origin="forest")
-    torch = Item(name="torch", rarity="common", origin="dungeon")
-    scroll = Item(name="scroll", rarity="epic", origin="tower")
+    castle_sword = Item(name="sword", rarity="rare", origin="castle", weight=3)
+    dungeon_sword = Item(name="sword", rarity="rare", origin="dungeon", weight=3)
+    potion = Item(name="potion", rarity="common", origin="village", weight=1)
+    bow = Item(name="bow", rarity="uncommon", origin="forest", weight=2)
+    torch = Item(name="torch", rarity="common", origin="dungeon", weight=1)
+    scroll = Item(name="scroll", rarity="epic", origin="tower", weight=1)
 
     store = EventStore[Item]()
-    inventory = Inventory(store)
+    inventory = Inventory(store, capacity_limit=15)
 
     # Add items to inventory
     inventory.add_item(castle_sword)
@@ -47,7 +47,7 @@ def main():
     for name, count in get_most_collected_items(events):
         print(f"{name}: {count} collected")
 
-    print("\n=== Item Origins ===")
+    print("\n== Item Origins ==")
     origins = get_item_origins(events)
     for name, origin_set in origins.items():
         origin_list = ", ".join(sorted(origin_set))
